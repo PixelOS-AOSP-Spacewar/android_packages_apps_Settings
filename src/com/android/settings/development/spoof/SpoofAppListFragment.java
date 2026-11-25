@@ -34,7 +34,6 @@ import androidx.preference.PreferenceScreen;
 import com.android.internal.util.custom.PixelDeviceRepository;
 import com.android.settings.R;
 import com.android.settings.SettingsPreferenceFragment;
-import com.android.settings.development.DeveloperOptionAwareMixin;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -49,8 +48,7 @@ import java.util.Set;
  * Package picker for TrickyStore targets and Pixel-prop
  * targets. Each mode writes the setting format its service parses.
  */
-public abstract class SpoofAppListFragment extends SettingsPreferenceFragment
-        implements DeveloperOptionAwareMixin {
+public abstract class SpoofAppListFragment extends SettingsPreferenceFragment {
 
     enum Mode { TRICKY, PIXEL }
 
@@ -90,7 +88,7 @@ public abstract class SpoofAppListFragment extends SettingsPreferenceFragment
 
     @Override
     public int getMetricsCategory() {
-        return SettingsEnums.DEVELOPMENT;
+        return SettingsEnums.SETTINGS_SYSTEM_CATEGORY;
     }
 
     @Override
@@ -344,7 +342,7 @@ public abstract class SpoofAppListFragment extends SettingsPreferenceFragment
                 // An empty Pixel-prop list means the runtime default set. A save has
                 // to keep the defaults that are not installed, or the first edit
                 // replaces that set with only the packages on screen.
-                if (mode() == Mode.PIXEL && stored.isEmpty()) {
+                if (stored.isEmpty()) {
                     stored = new ArrayList<>(PixelDeviceRepository.DEFAULT_PP_TARGETS);
                 }
                 List<String> out = new ArrayList<>();

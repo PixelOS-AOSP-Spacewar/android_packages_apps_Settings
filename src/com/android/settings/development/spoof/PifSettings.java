@@ -34,9 +34,7 @@ import androidx.preference.SwitchPreferenceCompat;
 import com.android.internal.util.custom.PixelDeviceRepository;
 import com.android.settings.R;
 import com.android.settings.dashboard.DashboardFragment;
-import com.android.settings.development.DeveloperOptionAwareMixin;
 import com.android.settings.search.BaseSearchIndexProvider;
-import com.android.settingslib.development.DevelopmentSettingsEnabler;
 import com.android.settingslib.search.SearchIndexable;
 
 import org.json.JSONException;
@@ -46,7 +44,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 @SearchIndexable
-public class PifSettings extends DashboardFragment implements DeveloperOptionAwareMixin {
+public class PifSettings extends DashboardFragment {
     private static final String TAG = "PifSettings";
     private static final String[] FLAGS = {
             "spoofBuild", "spoofProps", "spoofProvider", "spoofSignature",
@@ -63,7 +61,7 @@ public class PifSettings extends DashboardFragment implements DeveloperOptionAwa
 
     @Override
     public int getMetricsCategory() {
-        return SettingsEnums.DEVELOPMENT;
+        return SettingsEnums.SETTINGS_SYSTEM_CATEGORY;
     }
 
     @Override
@@ -362,10 +360,5 @@ public class PifSettings extends DashboardFragment implements DeveloperOptionAwa
     }
 
     public static final BaseSearchIndexProvider SEARCH_INDEX_DATA_PROVIDER =
-            new BaseSearchIndexProvider(R.xml.pif_settings) {
-                @Override
-                protected boolean isPageSearchEnabled(android.content.Context context) {
-                    return DevelopmentSettingsEnabler.isDevelopmentSettingsEnabled(context);
-                }
-            };
+            new BaseSearchIndexProvider(R.xml.pif_settings);
 }
