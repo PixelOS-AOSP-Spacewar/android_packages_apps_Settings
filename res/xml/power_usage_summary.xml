@@ -68,6 +68,13 @@
             settings:keywords="@string/keywords_battery_adaptive_preferences" />
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
+    <Preference
+        android:key="charging_control"
+        android:title="@string/charging_control_title"
+        android:summary="@string/charging_control_summary"
+        android:fragment="com.android.settings.lineage.health.ChargingControlSettings"
+        settings:controller="com.android.settings.lineage.health.ChargingControlPreferenceController" />
+
     <com.android.settingslib.widget.UntitledPreferenceCategory
         android:key="percentage_category">
         <SwitchPreferenceCompat
@@ -77,13 +84,6 @@
             settings:controller="com.android.settings.display.BatteryPercentagePreferenceController" />
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
-    <Preference
-        android:key="charging_control"
-        android:title="@string/charging_control_title"
-        android:summary="@string/charging_control_summary"
-        android:fragment="com.android.settings.lineage.health.ChargingControlSettings"
-        settings:controller="com.android.settings.lineage.health.ChargingControlPreferenceController" />
-
     <!-- Charging speed -->
     <ListPreference
         android:entries="@*android:array/charging_speed_entries"
@@ -92,6 +92,14 @@
         android:summary="%s"
         android:title="@*android:string/charging_speed"
         settings:controller="com.android.settings.fuelgauge.ChargingSpeedPreferenceController" />
+
+    <!-- Battery information -->
+    <Preference
+        android:key="battery_info"
+        android:title="@string/battery_info"
+        android:fragment="com.android.settings.deviceinfo.batteryinfo.BatteryInfoFragment"
+        settings:keywords="@string/keywords_battery_info"
+        settings:controller="com.android.settings.deviceinfo.batteryinfo.BatteryInfoPreferenceController"/>
 
     <com.android.settingslib.widget.FooterPreference
         android:key="power_usage_footer"
